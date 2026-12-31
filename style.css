@@ -674,3 +674,444 @@ footer {
     transition: none;
   }
 }
+
+/* ===== Mode Terang / Gelap ===== */
+
+/* ===== Toggle Switch Tema ===== */
+.toggle-tema {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+  margin-left: 1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle-tema input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  border: 1px solid var(--kuning);
+  border-radius: 999px;
+  transition: background 0.3s;
+}
+
+.slider::before {
+  content: "🌙";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kuning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  transition: transform 0.3s;
+}
+
+.toggle-tema input:checked + .slider::before {
+  content: "☀️";
+  transform: translateX(24px);
+}
+
+.toggle-tema input:focus-visible + .slider {
+  outline: 2px solid var(--kuning);
+  outline-offset: 2px;
+}
+
+/* Mode terang: ganti variabel warna */
+[data-tema="terang"] {
+  --bg: #f7f3ee;
+  --panel: #ffffff;
+  --panel-gelap: #ece6dd;
+  --teks: #1f2328;
+  --muted: #5b6270;
+}
+
+/* Hero dan bagian gelap ikut berubah */
+[data-tema="terang"] .navbar {
+  background: rgba(236, 230, 221, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-tema="terang"] .hero-teks p {
+  color: var(--teks);
+}
+
+/* Tombol kuning di latar terang: lebih gelap agar terbaca */
+[data-tema="terang"] .tombol,
+[data-tema="terang"] .portofolio .tombol {
+  color: #8a5a00;
+  border-color: #d69a2d;
+}
+
+[data-tema="terang"] .tombol:hover,
+[data-tema="terang"] .portofolio .tombol {
+  background: #d69a2d;
+  color: #ffffff;
+}
+
+/* Kartu kaca jadi lebih terang di mode terang */
+[data-tema="terang"] .skill,
+[data-tema="terang"] .kartu-layanan {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-tema="terang"] .skill:hover {
+  background: var(--kuning);
+  color: #1f2328;
+}
+
+[data-tema="terang"] .kartu-layanan:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-tema="terang"] .hero-foto {
+  background: #d9d4cc;
+}
+
+/* Foto hero tetap hitam putih, latar kontras */
+[data-tema="terang"] .hero-foto img {
+  filter: grayscale(100%) contrast(1.05);
+}
+
+[data-tema="terang"] .kotak-info {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-tema="terang"] .sosial-bawah a:hover,
+[data-tema="terang"] .navbar nav a:hover,
+[data-tema="terang"] .navbar nav a.aktif {
+  color: #b77a10;
+}
+
+[data-tema="terang"] footer {
+  background: #ece6dd;
+}
+
+[data-tema="terang"] .portofolio {
+  background: #ece6dd;
+}
+
+[data-tema="terang"] .overlay p {
+  color: #e5e5e5;
+}
+
+[data-tema="terang"] .tahun {
+  background: #ffffff;
+}
+
+/* Teks kuning di latar terang dibuat sedikit lebih gelap */
+[data-tema="terang"] .kuning,
+[data-tema="terang"] .kotak-info,
+[data-tema="terang"] .nomor-layanan {
+  color: #b77a10;
+}
+/* ===== Neumorphism Mode Terang ===== */
+[data-tema="terang"] .skill,
+[data-tema="terang"] .item,
+[data-tema="terang"] .kotak-info {
+  background: #f7f3ee;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px rgba(174, 170, 163, 0.6),
+    -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
+/* Efek tekan saat kotak ditekan (inset) */
+[data-tema="terang"] .skill:hover,
+[data-tema="terang"] .item:hover,
+[data-tema="terang"] .kotak-info:hover {
+  background: #f7f3ee;
+  box-shadow:
+    inset 6px 6px 12px rgba(174, 170, 163, 0.5),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Skill yang di-hover tetap kuning seperti sebelumnya */
+[data-tema="terang"] .skill:hover {
+  color: #1f2328;
+}
+
+/* Kotak portofolio: gambar tetap terlihat dan sudut ikut membulat */
+[data-tema="terang"] .item {
+  padding: 10px;
+  background: #f7f3ee;
+  aspect-ratio: auto;
+}
+
+[data-tema="terang"] .item img {
+  border-radius: 14px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+[data-tema="terang"] .grid-portofolio {
+  gap: 2.5rem;
+}
+/* ===== Neumorphism: Services dan Tombol View More ===== */
+[data-tema="terang"] .kartu-layanan {
+  background: #f7f3ee;
+  border: none;
+  border-top: 3px solid var(--kuning);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px rgba(174, 170, 163, 0.6),
+    -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
+[data-tema="terang"] .kartu-layanan:hover {
+  background: #f7f3ee;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 6px 6px 12px rgba(174, 170, 163, 0.5),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+
+[data-tema="terang"] .portofolio .tombol,
+[data-tema="terang"] .tombol {
+  background: #f7f3ee;
+  color: #8a5a00;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 2rem;
+  box-shadow:
+    6px 6px 12px rgba(174, 170, 163, 0.6),
+    -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+
+[data-tema="terang"] .portofolio .tombol:hover,
+[data-tema="terang"] .tombol:hover {
+  background: #f7f3ee;
+  color: #b77a10;
+  box-shadow:
+    inset 4px 4px 8px rgba(174, 170, 163, 0.5),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+}
+/* ===== Neumorphism Mode Gelap ===== */
+:root {
+  --neu-permukaan: #35373f;
+  --neu-gelap: rgba(0, 0, 0, 0.45);
+  --neu-terang: rgba(255, 255, 255, 0.05);
+}
+
+/* Kartu Skills, Services, dan kotak info Kontak */
+:root:not([data-tema="terang"]) .skill,
+:root:not([data-tema="terang"]) .kartu-layanan,
+:root:not([data-tema="terang"]) .kotak-info {
+  background: var(--neu-permukaan);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px var(--neu-gelap),
+    -8px -8px 16px var(--neu-terang);
+}
+
+/* Efek tekan saat kartu di-hover */
+:root:not([data-tema="terang"]) .skill:hover,
+:root:not([data-tema="terang"]) .kartu-layanan:hover {
+  background: var(--neu-permukaan);
+  box-shadow:
+    inset 6px 6px 12px var(--neu-gelap),
+    inset -6px -6px 12px var(--neu-terang);
+}
+
+/* Skill hover tetap kuning seperti sebelumnya */
+:root:not([data-tema="terang"]) .skill:hover {
+  background: var(--kuning);
+  color: var(--bg);
+  box-shadow: 8px 8px 16px var(--neu-gelap);
+}
+
+/* Tombol View More: kuning tetap dengan bayangan gelap */
+:root:not([data-tema="terang"]) .portofolio .tombol {
+  background: var(--kuning);
+  color: var(--bg);
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 2rem;
+  box-shadow:
+    6px 6px 12px var(--neu-gelap),
+    -6px -6px 12px var(--neu-terang);
+}
+
+:root:not([data-tema="terang"]) .portofolio .tombol:hover {
+  background: #f7c76a;
+  color: var(--bg);
+  box-shadow:
+    inset 4px 4px 8px var(--neu-gelap),
+    inset -4px -4px 8px var(--neu-terang);
+}
+/* ===== Navbar Mengambang Neumorphism (Mode Terang) ===== */
+[data-tema="terang"] .navbar {
+  position: sticky;
+  top: 1rem;
+  margin: 1rem auto 0;
+  width: calc(100% - 2rem);
+  max-width: 1000px;
+  height: 72px;
+  padding: 0 2rem;
+  background: #f7f3ee;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 999px;
+  box-shadow:
+    8px 8px 16px rgba(174, 170, 163, 0.6),
+    -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
+/* Biar bayangan navbar tidak terpotong di tepi */
+[data-tema="terang"] header.navbar {
+  z-index: 10;
+}
+
+/* Tombol toggle tetap rapi di dalam pil */
+[data-tema="terang"] .toggle-tema {
+  margin-left: 0.5rem;
+}
+
+/* Layar kecil: navbar tetap ringkas */
+@media (max-width: 800px) {
+  [data-tema="terang"] .navbar {
+    height: auto;
+    padding: 0.8rem 1.2rem;
+    border-radius: 24px;
+    gap: 0.6rem;
+  }
+}
+/* ===== Toggle Tema Neumorphism (Semua Mode) ===== */
+.slider {
+  background: var(--bg);
+  border: none;
+  border-radius: 999px;
+  box-shadow:
+    inset 3px 3px 6px rgba(0, 0, 0, 0.35),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+}
+
+.slider::before {
+  content: "";
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  background: var(--bg);
+  box-shadow:
+    3px 3px 6px rgba(0, 0, 0, 0.45),
+    -3px -3px 6px rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+}
+
+.toggle-tema input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* Mode terang */
+[data-tema="terang"] .slider {
+  background: #f7f3ee;
+  box-shadow:
+    inset 3px 3px 6px rgba(174, 170, 163, 0.6),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+}
+
+[data-tema="terang"] .slider::before {
+  background: #f7f3ee;
+  box-shadow:
+    3px 3px 6px rgba(174, 170, 163, 0.6),
+    -3px -3px 6px rgba(255, 255, 255, 0.9);
+}
+
+/* ===== Lightbox Galeri Proyek ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.lightbox.buka {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-isi {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  transform: scale(0.95);
+  transition: transform 0.3s;
+}
+
+.lightbox.buka .lightbox-isi {
+  transform: scale(1);
+}
+
+.lightbox-gambar {
+  width: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  margin: 0 auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin-top: 1rem;
+}
+
+.lightbox-caption h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: #f2b84b;
+  margin-bottom: 0.4rem;
+}
+
+.lightbox-caption p {
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+.lightbox-tutup {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-tutup:hover {
+  color: #f2b84b;
+}
